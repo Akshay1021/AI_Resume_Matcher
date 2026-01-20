@@ -1,0 +1,17 @@
+body.dark-mode {
+  background-color: #121212;
+  color: #4a4949;
+}
+
+.dark-mode .card {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+
+.dark-mode .table {
+  color: #e0e0e0;
+}
+
+.dark-mode .navbar {
+  background-color: #000 !important;
+}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3>{{ job.title }}</h3>
+
+    <p class="text-muted">
+      Experience Required: {{ job.min_experience }}+ years
+    </p>
+
+    <h5>Job Description</h5>
+    <p>{{ job.description }}</p>
+
+    <h5>Required Skills</h5>
+    {% for skill in job.required_skills %}
+    <span class="badge bg-primary me-1">{{ skill }}</span>
+    {% endfor %}
+
+    <hr>
+
+    {% if job.is_active %}
+    <a href="{% url 'apply_job' job.id %}" class="btn btn-primary">
+      Apply Now
+    </a>
+    {% else %}
+    <button class="btn btn-secondary" disabled>
+      Applications Closed
+    </button>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

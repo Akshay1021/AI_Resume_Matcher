@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Candidates – {{ job.title }}</h3>
+
+<table class="table table-hover">
+  <thead class="table-dark">
+    <tr>
+      <th>Candidate</th>
+      <th>Skills</th>
+      <th>Match Score</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for c in candidates %}
+    <tr>
+      <td>{{ c.username }}</td>
+      <td>{{ c.skills|join:", " }}</td>
+      <td>
+        <span class="badge bg-success">
+          {{ c.score }}%
+        </span>
+      </td>
+      <td>
+        {% if c.status == 'applied' %}
+        <span class="badge bg-primary">Applied</span>
+        {% elif c.status == 'shortlisted' %}
+        <span class="badge bg-success">Shortlisted</span>
+        {% elif c.status == 'rejected' %}
+        <span class="badge bg-danger">Rejected</span>
+        {% else %}
+        <span class="badge bg-secondary">Not Applied</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if c.status == 'applied' %}
+        <a href="{% url 'update_application_status' job.id c.user_id 'shortlisted' %}"
+          class="btn btn-sm btn-success me-1">
+          Shortlist
+        </a>
+
+        <a href="{% url 'update_application_status' job.id c.user_id 'rejected' %}" class="btn btn-sm btn-danger">
+          Reject
+        </a>
+
+        {% elif c.status == 'shortlisted' %}
+        <span class="badge bg-success">Shortlisted</span>
+
+        {% elif c.status == 'rejected' %}
+        <span class="badge bg-danger">Rejected</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="3">No candidates found</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

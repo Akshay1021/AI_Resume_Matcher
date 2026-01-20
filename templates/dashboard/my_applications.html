@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4 fw-bold">My Applications</h3>
+
+<div class="row">
+  {% for a in applications %}
+    <div class="col-md-4 mb-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body d-flex flex-column">
+
+          <h6 class="fw-bold">{{ a.job.title }}</h6>
+
+          <!-- Status Badge -->
+          {% if a.status == 'applied' %}
+            <span class="badge bg-primary mb-2">Applied</span>
+          {% elif a.status == 'shortlisted' %}
+            <span class="badge bg-success mb-2">Shortlisted</span>
+          {% elif a.status == 'rejected' %}
+            <span class="badge bg-danger mb-2">Rejected</span>
+          {% endif %}
+
+          <!-- Match Score -->
+          {% if a.score != None %}
+            <span class="badge bg-info mb-3">
+              Match {{ a.score }}%
+            </span>
+          {% endif %}
+
+          <small class="text-muted mb-3">
+            Applied on {{ a.applied_at|date:"d M Y" }}
+          </small>
+
+          <div class="mt-auto">
+            <a href="{% url 'job_detail' a.job.id %}"
+               class="btn btn-sm btn-outline-primary w-100">
+              View Job
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">You have not applied to any jobs yet.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

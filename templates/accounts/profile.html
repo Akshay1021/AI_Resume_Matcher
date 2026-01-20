@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3 class="mb-4">👤 Profile</h3>
+
+<div class="card shadow-sm p-4 col-md-6">
+  <p><strong>Username:</strong> {{ user.username }}</p>
+
+  {% if resume %}
+    <p><strong>Resume uploaded:</strong> ✅</p>
+    <p><strong>Uploaded on:</strong> {{ resume.uploaded_at }}</p>
+
+    <p><strong>Skills:</strong><br>
+      {% for skill in resume.extracted_skills %}
+        <span class="badge bg-primary me-1">{{ skill }}</span>
+      {% endfor %}
+    </p>
+
+    <p><strong>Total Job Matches:</strong> {{ match_count }}</p>
+  {% else %}
+    <p class="text-danger">No resume uploaded</p>
+    <a href="/resumes/upload/" class="btn btn-warning btn-sm">Upload Resume</a>
+  {% endif %}
+</div>
+
+{% endblock %}

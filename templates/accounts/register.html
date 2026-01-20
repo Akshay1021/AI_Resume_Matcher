@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <h4 class="text-center mb-4 fw-bold">
+                    Create your account
+                </h4>
+
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    Please correct the errors below.
+                </div>
+                {% endif %}
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        {{ form.full_name }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address<span class="text-danger">*</span></label>
+                        {{ form.email }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        {{ form.password }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Confirm Password</label>
+                        {{ form.confirm_password }}
+                    </div>
+
+
+                    <div class="mb-4">
+                        <label class="form-label">Register As</label>
+                        {{ form.role }}
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        Create Account
+                    </button>
+                </form>
+
+                <div class="text-center mt-3">
+                    <small class="text-muted">
+                        Already have an account?
+                        <a href="{% url 'login' %}" class="text-decoration-none">
+                            Login
+                        </a>
+                    </small>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
